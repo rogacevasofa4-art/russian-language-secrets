@@ -138,11 +138,34 @@
     line-height: 1.8; font-weight: 400;
   }
   .intro-screen .task-list li { margin-bottom: 6px; }
+  .task-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .task-grid .btn {
+    margin: 0;
+    font-size: 14px;
+    padding: 14px 16px;
+    text-align: left;
+    background: #fff;
+    color: #555;
+    border: 2px solid #ccc;
+    box-shadow: none;
+  }
+  .task-grid .btn:hover {
+    background: #f5f5f5;
+    transform: none;
+    box-shadow: none;
+    filter: none;
+  }
   @media (max-width: 600px) {
     .container { padding: 30px 20px; min-height: 92vh; }
     .header h1 { font-size: 22px; }
     .question { font-size: 17px; }
     .match-container { grid-template-columns: 1fr; }
+    .task-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -155,22 +178,24 @@
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
-  <!-- ЭКРАН 1: Приветствие -->
+  <!-- ЭКРАН 1: Приветствие / Выбор задания -->
   <div class="screen active" id="screenIntro">
     <div class="intro-screen">
       <div class="icon">📖</div>
       <h2 id="introTitle">Раздел «Фразеологизмы»</h2>
-      <p>Здесь ты потренируешься находить фразеологизмы в тексте, понимать их значение и собирать из слов. Это именно то, что проверяется в <strong>задании 12 ОГЭ</strong>.</p>
-      <div class="task-list">
-        <li>1. Выбери правильное значение (3 задания)</li>
-        <li>2. Найди фразеологизм в тексте и выбери его значение (3 задания)</li>
-        <li>3. Впиши ответ самостоятельно (3 задания)</li>
-        <li>4. Соедини фразеологизм и значение (3 задания)</li>
-        <li>5. Собери фразеологизм из слов (3 задания)</li>
-        <li>6. Найди лишнее (3 задания)</li>
-        <li>7. Исправь ошибку (3 задания)</li>
+      <p>Выбери, какое задание ты хочешь потренировать. Ты можешь пройти любое из них или начать с самого начала.</p>
+      
+      <div class="task-grid">
+        <button class="btn secondary" onclick="startSpecificTask(1)">1. Выбери правильное значение</button>
+        <button class="btn secondary" onclick="startSpecificTask(2)">2. Найди в тексте</button>
+        <button class="btn secondary" onclick="startSpecificTask(3)">3. Впиши ответ</button>
+        <button class="btn secondary" onclick="startSpecificTask(4)">4. Соедини пары</button>
+        <button class="btn secondary" onclick="startSpecificTask(5)">5. Собери фразеологизм</button>
+        <button class="btn secondary" onclick="startSpecificTask(6)">6. Найди лишнее</button>
+        <button class="btn secondary" onclick="startSpecificTask(7)">7. Исправь ошибку</button>
       </div>
-      <button class="btn" onclick="startGame()">Начать</button>
+
+      <button class="btn" onclick="startGame()">Пройти всё по порядку</button>
     </div>
   </div>
 
@@ -460,6 +485,15 @@ function startGame() {
   currentTaskType = 1;
   currentTaskIndex = 0;
   loadTask(1, 0);
+}
+
+// Новая функция для запуска конкретного задания
+function startSpecificTask(type) {
+  score = 0;
+  answered = {};
+  currentTaskType = type;
+  currentTaskIndex = 0;
+  loadTask(type, 0);
 }
 
 function clearFeedback(type) {
